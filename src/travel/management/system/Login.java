@@ -2,7 +2,7 @@ package travel.management.system;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.sql.ResultSet;
+import java.sql.*;
 import javax.swing.*;
 import javax.swing.border.*;
 
@@ -105,7 +105,8 @@ public class Login extends JFrame implements ActionListener{
                 ResultSet rs = c.s.executeQuery(query);
                 if (rs.next()) {
                     setVisible(false);
-                    JOptionPane.showMessageDialog(null, "Login Successfully");
+                    new Loading(user);
+                    
                 } else {
                     setVisible(false);
                     JOptionPane.showMessageDialog(null, "Invalid Username or Password");
@@ -119,7 +120,8 @@ public class Login extends JFrame implements ActionListener{
             new Signup();
         }
         else if(ae.getSource() == password){
-            
+            setVisible(false);
+            new ForgetPassword();
         }
     }
     
