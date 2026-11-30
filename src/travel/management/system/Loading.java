@@ -60,6 +60,7 @@ public class Loading extends JFrame implements Runnable{
                 }
                 else{
                     setVisible(false);
+                    new Dashboard();
                 }
                 Thread.sleep(50);
             }
