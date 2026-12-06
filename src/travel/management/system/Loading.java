@@ -34,7 +34,7 @@ public class Loading extends JFrame implements Runnable{
         loading.setFont(new Font("Railway", Font.BOLD, 16));
         add(loading);
         
-        JLabel username = new JLabel("Welcome "+user);
+        JLabel username = new JLabel("Welcome "+this.user);
         username.setBounds(20, 310, 400, 40);
         username.setForeground(Color.red);
         username.setFont(new Font("Railway", Font.BOLD, 16));
@@ -60,7 +60,7 @@ public class Loading extends JFrame implements Runnable{
                 }
                 else{
                     setVisible(false);
-                    new Dashboard();
+                    new Dashboard(this.user);
                 }
                 Thread.sleep(50);
             }

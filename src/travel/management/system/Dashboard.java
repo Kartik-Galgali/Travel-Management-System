@@ -7,8 +7,10 @@ import javax.swing.*;
 public class Dashboard extends JFrame implements ActionListener{
 
     JButton addPersonalDetails, updatePersonalDetails, viewPersonalDetails, deletePersonalDetails, checkpackages, bookpackages, viewpackages, viewhotels, bookhotel, viewBookedHotel, destinations, payments, calculators, notepad, about;
+    String username;
     
-    Dashboard() {
+    Dashboard(String username) {
+        this.username = username;
 //      setBounds(0,0, 1600, 1000);
         setExtendedState(JFrame.MAXIMIZED_BOTH);
         setLayout(null);
@@ -190,19 +192,22 @@ public class Dashboard extends JFrame implements ActionListener{
     }
  
     public static void main(String[] args) {
-        new Dashboard();
+        new Dashboard("");
     }
 
     @Override
     public void actionPerformed(ActionEvent ae) {
         if (ae.getSource() == addPersonalDetails) {
-            
+            setVisible(false);
+            new AddCustomer(this.username);
         } 
         else if (ae.getSource() == updatePersonalDetails) {
-            
+            setVisible(false);
+            new UpdateCustomer(this.username);
         }
         else if (ae.getSource() == viewPersonalDetails) {
-            
+            setVisible(false);
+            new ViewCustomer(this.username);
         }
         else if (ae.getSource() == deletePersonalDetails) {
             
