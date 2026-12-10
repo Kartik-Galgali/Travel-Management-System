@@ -225,16 +225,20 @@ public class Dashboard extends JFrame implements ActionListener{
             new ViewPackage(username);
         }
         else if (ae.getSource() == viewhotels) {
-            
+            setVisible(false);
+            new CheckHotels();
         }
         else if (ae.getSource() == bookhotel) {
-            
+            setVisible(false);
+            new BookHotel(username);
         }
         else if (ae.getSource() == viewBookedHotel) {
-            
+            setVisible(false);
+            new ViewBookedHotel(username);
         }
         else if (ae.getSource() == destinations) {
-            
+            setVisible(false);
+            new Destinations();
         }
         else if (ae.getSource() == payments) {
             

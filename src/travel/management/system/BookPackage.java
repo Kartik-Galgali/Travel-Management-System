@@ -180,7 +180,8 @@ public class BookPackage extends JFrame implements ActionListener{
             }
         }
         else if(ae.getSource() == back){
-            
+            setVisible(false);
+            new Dashboard(username);
         }
     }
     
