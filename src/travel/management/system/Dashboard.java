@@ -214,43 +214,52 @@ public class Dashboard extends JFrame implements ActionListener{
         }
         else if (ae.getSource() == checkpackages) {
             setVisible(false);
-            new CheckPackage();
+            new CheckPackage(this.username);
         }
         else if (ae.getSource() == bookpackages) {
             setVisible(false);
-            new BookPackage(username);
+            new BookPackage(this.username);
         }
         else if (ae.getSource() == viewpackages) {
             setVisible(false);
-            new ViewPackage(username);
+            new ViewPackage(this.username);
         }
         else if (ae.getSource() == viewhotels) {
             setVisible(false);
-            new CheckHotels();
+            new CheckHotels(this.username);
         }
         else if (ae.getSource() == bookhotel) {
             setVisible(false);
-            new BookHotel(username);
+            new BookHotel(this.username);
         }
         else if (ae.getSource() == viewBookedHotel) {
             setVisible(false);
-            new ViewBookedHotel(username);
+            new ViewBookedHotel(this.username);
         }
         else if (ae.getSource() == destinations) {
             setVisible(false);
-            new Destinations();
+            new Destinations(this.username);
         }
         else if (ae.getSource() == payments) {
-            
+            setVisible(false);
+            new Payment(this.username);
         }
         else if (ae.getSource() == calculators) {
-            
+            try {
+                Runtime.getRuntime().exec("calc.exe");
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
         else if (ae.getSource() == notepad) {
-            
+            try {
+                Runtime.getRuntime().exec("Notepad.exe");
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
         else if (ae.getSource() == about) {
-            
+            new About(username);
         }
     }
 }

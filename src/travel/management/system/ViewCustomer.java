@@ -89,10 +89,11 @@ public class ViewCustomer extends JFrame implements ActionListener{
         labelemail.setBounds(690, 230, 150, 25);
         add(labelemail);
         
-        JButton back = new JButton("Back");
+        back = new JButton("Back");
         back.setBackground(Color.BLACK);
         back.setForeground(Color.WHITE);
         back.setBounds(350, 350, 100, 25);
+        back.addActionListener(this);
         add(back);
         
         ImageIcon i1 = new ImageIcon(ClassLoader.getSystemResource("icons/viewall.jpg"));
@@ -141,7 +142,7 @@ public class ViewCustomer extends JFrame implements ActionListener{
     public void actionPerformed(ActionEvent ae) {
         if (ae.getSource() == back) {
             setVisible(false);
-            new Dashboard(this.username);
+            new Dashboard(username);
         }
     }
     

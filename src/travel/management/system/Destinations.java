@@ -8,8 +8,11 @@ public class Destinations extends JFrame implements Runnable{
     Thread t1;
     JLabel l1=null,l2=null,l3=null,l4=null,l5=null,l6=null,l7=null,l8=null,l9=null,l10=null;
     JLabel[] label=new JLabel[]{l1,l2,l3,l4,l5,l6,l7,l8,l9,l10};
+    String username;
     
-    Destinations() {
+    Destinations(String username) {
+        this.username = username;
+        
         setBounds(500, 200, 800, 600);
         setLayout(null);
 
@@ -35,7 +38,7 @@ public class Destinations extends JFrame implements Runnable{
     }
     
     public static void main(String[] args) {
-        new Destinations();
+        new Destinations("");
     }
 
     @Override
@@ -48,6 +51,7 @@ public class Destinations extends JFrame implements Runnable{
                 label[i].setVisible(false);
             }
             setVisible(false);
+            new Dashboard(username);
             
         } catch (Exception e) {
             e.printStackTrace();

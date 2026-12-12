@@ -10,7 +10,7 @@ public class ViewBookedHotel extends JFrame implements ActionListener{
     JButton back;
     String username;
     
-    public ViewBookedHotel(String username) {
+    ViewBookedHotel(String username) {
         this.username = username;
         
         setBounds(400, 200, 900, 550);
@@ -148,7 +148,7 @@ public class ViewBookedHotel extends JFrame implements ActionListener{
     public void actionPerformed(ActionEvent ae) {
         if (ae.getSource() == back) {
             setVisible(false);
-            new Dashboard(this.username);
+            new Dashboard(username);
         }
     }
     

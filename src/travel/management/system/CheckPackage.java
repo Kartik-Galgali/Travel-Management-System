@@ -1,11 +1,16 @@
 package travel.management.system;
 
 import java.awt.*;
+import java.awt.event.*;
 import javax.swing.*;
 
-public final class CheckPackage extends JFrame {
+public final class CheckPackage extends JFrame implements ActionListener{
 
-    public CheckPackage() {
+    String username;
+    JButton back;
+    
+    public CheckPackage(String username) {
+        this.username = username;
 
         String[] package1 = {"GOLD PACKAGE", "6 Days and 7 Nights", "Airport Assistance", "Half Day City Tour", "Daily Buffet","Soft Drinks Free", "Full Day 3 Island Cruise", "English Speaking Guide", "BOOK PACKAGE", "SUMMER SPECIAL", "RS 12000/-", "package1.jpg"};
         String[] package2 = {"SILVER PACKAGE", "5 Days and 6 Nights", "Toll Free", "Entrance Free Tickets","Meet and Greet at Airport", "Welcome Drinks on Arrival", "Night Safari","Cruise with Dinner","BOOK NOW","WINTER SPECIAL","RS 24000/-","package2.jpg"};
@@ -25,6 +30,12 @@ public final class CheckPackage extends JFrame {
         
         JPanel p3 = createPackage(package3);
         tab.addTab("Package 3", null,p3);
+        
+        back = new JButton("Back");
+        back.setBounds(510, 390, 100, 30);
+        back.setForeground(Color.BLACK);
+        back.addActionListener(this);
+        p3.add(back);
 
         add(tab);
 
@@ -113,6 +124,14 @@ public final class CheckPackage extends JFrame {
     }
 
     public static void main(String[] args) {
-        new CheckPackage();
+        new CheckPackage("");
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent ae) {
+        if (ae.getSource() == back) {
+            setVisible(false);
+            new Dashboard(username);
+        }
     }
 }
